@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Expenses";
+}
+
+@model List<Expense>
+
+<div class="text-center">
+    <h1 class="display-4">Expenses</h1>
+    <br />
+    <hr />
+    <h3>Total Expenses $@ViewBag.Expenses</h3>
+    <br />
+    <hr />
+    <a asp-controller="Home" asp-action="CreateEditExpenses" class="btn btn-secondary">Create New</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    ID
+                </th>
+                <th>
+                    Value
+                </th>
+                <th>
+                    Description
+                </th>
+                <th>
+                    Actions
+                </th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @{
+                foreach(var exp in Model)
+                {
+                    <tr>
+                        <td>
+                            @exp.Id
+                        </td>
+                        <td>
+                            @exp.Value
+                        </td>
+                        <td>
+                            @exp.Description
+                        </td>
+                        <td>
+                            <a asp-action="CreateEditExpenses" asp-controller="Home" asp-route-id="@exp.Id">Edit</a>
+                            <a asp-action="DeleteExpenses" asp-controller="Home" asp-route-id="@exp.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
